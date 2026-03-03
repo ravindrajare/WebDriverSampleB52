@@ -18,6 +18,8 @@ public class MyRetry implements IRetryAnalyzer {
             System.out.println("Retrying test: " 
                     + result.getName() 
                     + " | Retry count: " + retryCount);
+            
+            System.out.println("Ravi");
 
             return true;   // Retry test
 
