@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SampleSuite">
+
+  <!-- Define logical phases -->
+  <groups>
+    <define name="phaseone">
+      <include name="smoke"/>
+    </define>
+    <define name="phasetwo">
+      <include name="regression"/>
+    </define>
+  </groups>
+
+  <!-- Run Phase One -->
+  <test thread-count="5" name="PhaseOneTests">
+    <groups>
+      <run>
+        <include name="phaseone"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="testScripts.CheckRadioBoxText"/>
+      <class name="testScripts.WebTableTest"/>
+      <class name="testScripts.NewTest3"/>
+      <class name="testScripts.FirstSampleTest"/>
+      <class name="testScripts.AlerBoxTest"/>
+    </classes>
+  </test>
+
+  <!-- Run Phase Two -->
+  <test thread-count="5" name="PhaseTwoTests">
+    <groups>
+      <run>
+        <include name="phasetwo"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="testScripts.CheckRadioBoxText"/>
+      <class name="testScripts.WebTableTest"/>
+      <class name="testScripts.NewTest3"/>
+      <class name="testScripts.FirstSampleTest"/>
+      <class name="testScripts.AlerBoxTest"/>
+    </classes>
+  </test>
+
+</suite>
